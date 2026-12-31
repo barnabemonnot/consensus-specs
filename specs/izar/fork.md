@@ -85,9 +85,12 @@ the validator at the upgrade.
 
 *Note*: A validator with BLS withdrawal credentials cannot hold a PQ
 registration and receives no execution address at the upgrade. Since withdrawal
-credentials can no longer be changed after the upgrade, its balance remains
-locked. To avoid this, the validator must switch to execution withdrawal
-credentials with a nonzero execution address before the upgrade.
+credentials can no longer be changed after the upgrade, Izar cannot withdraw its
+balance, which stays in the state. To avoid this, the validator must switch to
+execution withdrawal credentials with a nonzero execution address before the
+upgrade. The state no longer holds the BLS withdrawal credentials, but
+`historical_summaries` commits to the last state before the upgrade. A later
+upgrade can take them from there.
 
 *Note*: An unregistered validator never proposes after the upgrade, as it is
 exited or slashed, so its VRF root is never checked and is left zero.
